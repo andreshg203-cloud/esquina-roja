@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+*.db
+.env
+/App.jsx
+/App.css
+/Outpustapp.jsx
