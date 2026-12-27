@@ -11,6 +11,9 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
                    allow_methods=["*"], allow_headers=["*"])
 crear_tablas()
 
+from perfil import router as perfil_router
+app.include_router(perfil_router)
+
 class Cuenta(BaseModel):
     nombre: str = Field(min_length=3, max_length=30)
     clave: str = Field(min_length=6, max_length=60)

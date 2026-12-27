@@ -1,16 +1,5 @@
 import { useEffect, useState } from "react";
 
-// Cada golpe tiene los puntos (codo y puño) de los dos brazos para dibujar el muñeco
-const GUARDIA = { izq: "100,75 118,95 128,62", der: "100,75 92,105 112,66" };
-
-const golpes = [
-  { nombre: "Guardia", pasos: "Pie izquierdo adelante, rodillas flexionadas, manos a la altura de la cara y mentón abajo.", pose: GUARDIA },
-  { nombre: "1. Jab", pasos: "Extiende la mano izquierda en línea recta y devuélvela rápido a la cara.", pose: { ...GUARDIA, izq: "100,75 140,73 180,70" } },
-  { nombre: "2. Recto", pasos: "Gira la cadera y el pie de atrás mientras lanzas la mano derecha.", pose: { ...GUARDIA, der: "100,75 138,76 176,72" } },
-  { nombre: "3. Gancho", pasos: "Con el brazo izquierdo doblado, gira el tronco y golpea de lado.", pose: { ...GUARDIA, izq: "100,75 130,77 152,60" } },
-  { nombre: "4. Uppercut", pasos: "Baja un poco las rodillas y sube la mano derecha impulsando con las piernas.", pose: { ...GUARDIA, der: "100,75 128,105 142,52" } },
-];
-
 const niveles = {
   Principiante: ["1", "1 - 1", "1 - 2", "1 - 1 - 2"],
   Intermedio: ["1 - 2 - 3", "1 - 4 - 3", "1 - 2 - 3 - 2", "1 - 1 - 4"],
@@ -32,19 +21,6 @@ const estilos = `
   .combo { font-size: 2.2rem; min-height: 1.4em; margin-bottom: 12px; }
 `;
 
-function Muneco({ pose }) {
-  return (
-    <svg viewBox="0 0 220 220" role="img" aria-label="Esquema del golpe" fill="none" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points={pose.der} stroke="#ffc53d" />
-      <circle cx="104" cy="48" r="18" fill="#f5f1e8" />
-      <polyline points="100,75 92,135" stroke="#f5f1e8" />
-      <polyline points="92,135 68,170 62,208" stroke="#f5f1e8" />
-      <polyline points="92,135 124,168 128,208" stroke="#f5f1e8" />
-      <polyline points={pose.izq} stroke="#ff5a4f" />
-    </svg>
-  );
-}
-
 function hablar(texto) {
   if (!window.speechSynthesis) return;
   const voz = new SpeechSynthesisUtterance(texto.replaceAll("-", ","));
@@ -53,8 +29,6 @@ function hablar(texto) {
 }
 
 export default function Entrenamiento({ onTerminar }) {
-  const [golpe, setGolpe] = useState(golpes[0]);
-  const [lanzando, setLanzando] = useState(false);
   const [nivel, setNivel] = useState("Principiante");
   const [tiempo, setTiempo] = useState(ROUND);
   const [ronda, setRonda] = useState(1);
@@ -62,12 +36,6 @@ export default function Entrenamiento({ onTerminar }) {
   const [descanso, setDescanso] = useState(false);
   const [fin, setFin] = useState(false);
   const [combo, setCombo] = useState("Listo");
-
-  // Alterna entre guardia y golpe para animar el muñeco
-  useEffect(() => {
-    const id = setInterval(() => setLanzando((v) => !v), 600);
-    return () => clearInterval(id);
-  }, []);
 
   // Cronómetro
   useEffect(() => {
@@ -113,20 +81,6 @@ export default function Entrenamiento({ onTerminar }) {
   return (
     <>
       <style>{estilos}</style>
-      <h1>Esquina Roja</h1>
-      <p>Calienta 5 minutos antes de empezar. Si eres zurdo, invierte las manos y los pies.</p>
-
-      <h2>Aprende los golpes</h2>
-      {golpes.map((g) => (
-        <button key={g.nombre} className={g === golpe ? "activo" : ""} onClick={() => setGolpe(g)}>
-          {g.nombre}
-        </button>
-      ))}
-      <div className="tarjeta">
-        <Muneco pose={lanzando ? golpe.pose : GUARDIA} />
-        <p>{golpe.pasos}</p>
-        <small>Rojo: brazo izquierdo. Amarillo: brazo derecho.</small>
-      </div>
 
       <h2>Entrena</h2>
       {Object.keys(niveles).map((n) => (
