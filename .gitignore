@@ -6,3 +6,5 @@ __pycache__/
 /App.jsx
 /App.css
 /Outpustapp.jsx
+
+*.fbx
